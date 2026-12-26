@@ -1,3 +1,4 @@
+import { BadgeCheck } from "lucide-react";
 import { EmptyTable } from "@/components/empty-table";
 import { PageHeading } from "@/components/page-heading";
 import { requirePermission } from "@/lib/auth";
@@ -23,6 +24,7 @@ export default async function LicenciasPage() {
     <>
       <PageHeading
         title="Licencias"
+        icon={BadgeCheck}
         description="Licencias de software y certificados digitales. El alta, la asociación a equipos y las alertas llegan en la fase 7."
       />
       <EmptyTable

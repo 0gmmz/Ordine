@@ -1,3 +1,4 @@
+import { ScrollText } from "lucide-react";
 import { EmptyTable } from "@/components/empty-table";
 import { PageHeading } from "@/components/page-heading";
 import { requirePermission } from "@/lib/auth";
@@ -24,6 +25,7 @@ export default async function AuditoriaPage() {
     <>
       <PageHeading
         title="Auditoría"
+        icon={ScrollText}
         description="Registro de inicios de sesión y acciones importantes. Visible para Administrador y Auditoría."
       />
       <EmptyTable
