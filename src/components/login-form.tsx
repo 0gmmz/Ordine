@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -72,9 +73,10 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-xl px-4 py-2.5 font-medium disabled:opacity-60"
+        className="nav-item inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium disabled:opacity-60"
         style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
       >
+        <LogIn size={16} strokeWidth={1.8} aria-hidden />
         {pending ? "Entrando…" : "Iniciar sesión"}
       </button>
     </form>
