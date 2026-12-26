@@ -1,3 +1,4 @@
+import { ArrowLeftRight } from "lucide-react";
 import { EmptyTable } from "@/components/empty-table";
 import { PageHeading } from "@/components/page-heading";
 import { requirePermission } from "@/lib/auth";
@@ -23,6 +24,7 @@ export default async function AsignacionesPage() {
     <>
       <PageHeading
         title="Asignaciones"
+        icon={ArrowLeftRight}
         description="Asignaciones a personas o departamentos. Transferencias, devoluciones e historial llegan en la fase 3."
       />
       <EmptyTable
