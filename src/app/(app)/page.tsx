@@ -1,3 +1,12 @@
+import {
+  Boxes,
+  CheckCircle2,
+  FileWarning,
+  FolderTree,
+  LayoutDashboard,
+  MapPinned,
+  Wrench,
+} from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { StatCard } from "@/components/stat-card";
 import { requirePermission } from "@/lib/auth";
@@ -27,17 +36,18 @@ export default async function DashboardPage() {
     <>
       <PageHeading
         title="Dashboard"
+        icon={LayoutDashboard}
         description="Resumen leído de la base de datos. Las gráficas interactivas llegan en la fase 5. Los conteos de activos pueden estar en cero hasta la fase de inventario."
       />
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Activos" value={counts.assets} hint="Sin contar dados de baja" />
-        <StatCard label="Operativos" value={counts.operativo} />
-        <StatCard label="En mantenimiento" value={counts.mantenimiento} />
-        <StatCard label="Fuera de servicio" value={counts.fuera} />
-        <StatCard label="Mantenimientos pendientes" value={counts.pendientes} />
-        <StatCard label="Licencias por vencer (30 días)" value={counts.licencias} />
-        <StatCard label="Categorías de prueba" value={counts.categorias} />
-        <StatCard label="Áreas de prueba" value={counts.ubicaciones} />
+        <StatCard label="Activos" value={counts.assets} hint="Sin contar dados de baja" icon={Boxes} />
+        <StatCard label="Operativos" value={counts.operativo} icon={CheckCircle2} />
+        <StatCard label="En mantenimiento" value={counts.mantenimiento} icon={Wrench} />
+        <StatCard label="Fuera de servicio" value={counts.fuera} icon={FileWarning} />
+        <StatCard label="Mantenimientos pendientes" value={counts.pendientes} icon={Wrench} />
+        <StatCard label="Licencias por vencer (30 días)" value={counts.licencias} icon={FileWarning} />
+        <StatCard label="Categorías de prueba" value={counts.categorias} icon={FolderTree} />
+        <StatCard label="Áreas de prueba" value={counts.ubicaciones} icon={MapPinned} />
       </section>
       <section className="mt-8 grid gap-4 lg:grid-cols-2">
         <article
