@@ -2,7 +2,7 @@
 
 Prototipo de gestión de activos tecnológicos para el departamento de TI de un parque de atracciones y teatro. La interfaz está en español.
 
-Esta entrega es la **fase 1**: arquitectura, base de datos, cascarón de la aplicación y base de seguridad. El CRUD de inventario todavía no está implementado.
+Esta entrega incluye la **fase 1** y la **fase 2**: arquitectura, seguridad e inventario TI. Las fases posteriores siguen como consulta de la base.
 
 Los usuarios, categorías y ubicaciones incluidos son **datos de prueba**. No son datos de producción.
 
@@ -14,7 +14,8 @@ Los usuarios, categorías y ubicaciones incluidos son **datos de prueba**. No so
 - Comprobación de permisos en el servidor.
 - Registro de auditoría de inicios de sesión y acciones importantes.
 - Modo claro y oscuro.
-- Páginas de Dashboard, Inventario, Mantenimiento, Asignaciones, Reportes, Licencias y Auditoría. Leen la base cuando hay datos; el alta y la edición quedan para fases posteriores.
+- Inventario TI: alta, edición, ficha única, búsqueda, filtros, paginación y baja lógica.
+- Páginas de Dashboard, Mantenimiento, Asignaciones, Reportes y Licencias. Siguen en consulta hasta sus fases.
 - Esquema SQL para todos los módulos posteriores.
 
 ## Requisitos
@@ -58,8 +59,8 @@ El acceso lo comparte el coordinador por separado. Este repositorio no incluye c
 
 | Rol | Puede |
 | --- | --- |
-| Administrador | Ver todos los módulos y el registro de auditoría. En fases posteriores, administrar usuarios y escribir datos. |
-| Técnico TI | Ver los módulos operativos. En fases posteriores, registrar inventario, asignaciones, mantenimiento y licencias. |
+| Administrador | Inventario completo y el registro de auditoría. |
+| Técnico TI | Registrar, editar y dar de baja activos. Ver los demás módulos operativos. |
 | Consulta | Solo lectura de Dashboard, Inventario, Mantenimiento, Asignaciones, Reportes y Licencias. |
 | Auditoría | Solo lectura de los módulos operativos y acceso al registro de auditoría. |
 
@@ -67,13 +68,13 @@ Consulta y Técnico TI no ven Auditoría. Si intentan abrir `/auditoria` o `/api
 
 ## Base de datos
 
-El esquema está en `migrations/001_schema.sql`. Los datos de prueba están en `migrations/002_seed_prototype.sql`.
+El esquema está en `migrations/001_schema.sql`. Los datos de prueba están en `migrations/002_seed_prototype.sql` y los activos de demostración en `migrations/003_inventario_fase2.sql`.
 
 Cubre roles, usuarios, sesiones, ubicaciones (parque, edificio, departamento, área), categorías, activos, historial de cambios, asignaciones, movimientos, mantenimiento, evidencias (metadatos), licencias, certificados y auditoría.
 
 ## Fases siguientes
 
-2. Inventario TI (CRUD).
+2. Inventario TI (CRUD), incluido en esta entrega.
 3. Asignaciones.
 4. Mantenimiento.
 5. Dashboard con gráficas.

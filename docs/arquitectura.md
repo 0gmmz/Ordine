@@ -1,4 +1,4 @@
-# Arquitectura de Ordine (fase 1)
+# Arquitectura de Ordine (fases 1 y 2)
 
 Ordine es una aplicación web Next.js (App Router) con interfaz en español.
 
@@ -21,8 +21,9 @@ Ordine es una aplicación web Next.js (App Router) con interfaz en español.
 - Cookie de sesión `httpOnly`.
 - Roles: Administrador, Técnico TI, Consulta, Auditoría.
 - Cada página y ruta de datos comprueba el permiso en el servidor.
-- `audit_log` registra login, logout, fallos, denegaciones y consultas de módulo.
+- `audit_log` registra login, logout, fallos, denegaciones, consultas de módulo y altas, ediciones, cambios de estado y bajas de inventario.
+- El inventario genera un ID único `ORD-000001` y da de baja sin borrar la ficha. Consulta y Auditoría solo leen.
 
-## Fuera de la fase 1
+## Fuera de estas fases
 
-CRUD de inventario, asignaciones, mantenimiento, gráficas, exportaciones y gestión completa de licencias.
+Asignaciones, mantenimiento, gráficas, exportaciones y gestión completa de licencias.

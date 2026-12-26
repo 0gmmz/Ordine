@@ -55,6 +55,38 @@ export async function sqlOne<T = QueryResultRow>(
   return rows[0] ?? null;
 }
 
+export type SqlQuery = <T = QueryResultRow>(text: string, params?: unknown[]) => Promise<T[]>;
+
+/** Ejecuta varias consultas en una sola transacción. Si una falla, no se guarda nada. */
+export async function withTransaction<T>(fn: (query: SqlQuery) => Promise<T>): Promise<T> {
+  if (databaseUrl !== "") {
+    cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
+    const client = await cache.dbPool.connect();
+    const query: SqlQuery = async (text, params = []) => (await client.query(text, params)).rows;
+    try {
+      await client.query("begin");
+      const result = await fn(query);
+      await client.query("commit");
+      return result;
+    } catch (error) {
+      await client.query("rollback");
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  await sql("select 1");
+  const db = await cache.dbLocal;
+  if (!db) {
+    throw new Error("La base local no está disponible.");
+  }
+  return db.transaction(async (tx) => {
+    const query: SqlQuery = async (text, params = []) => (await tx.query(text, params)).rows as never;
+    return fn(query);
+  });
+}
+
 async function startLocal(): Promise<PGlite> {
   const db = new PGlite(process.env.NODE_ENV === "production" ? undefined : ".pglite");
   try {
