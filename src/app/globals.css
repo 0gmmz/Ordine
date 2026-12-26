@@ -2,37 +2,48 @@
 
 :root,
 html[data-theme="light"] {
-  --bg: #f3efe6;
-  --bg-elevated: #fffdf8;
-  --bg-muted: #e7e0d2;
-  --ink: #1c2421;
-  --ink-muted: #5c675f;
-  --line: #d5ccbb;
-  --accent: #0f6b66;
-  --accent-ink: #f4fffd;
-  --gold: #9a6b12;
-  --danger: #9b2c2c;
-  --ok: #1f6b3a;
-  --shadow: 0 12px 40px rgba(28, 36, 33, 0.08);
+  --bg: #f3f6f8;
+  --bg-elevated: #ffffff;
+  --bg-muted: #e7eef2;
+  --ink: #10202b;
+  --ink-muted: #5c6d7a;
+  --line: #d5dee6;
+  --accent: #0c6f86;
+  --accent-ink: #f4fbfd;
+  --accent-soft: #d7eef4;
+  --sidebar: #10202b;
+  --sidebar-ink: #e7eef3;
+  --sidebar-muted: #93a6b4;
+  --sidebar-line: #243746;
+  --sidebar-active: #173140;
+  --danger: #b42318;
+  --ok: #17663a;
+  --shadow: 0 10px 28px rgba(16, 32, 43, 0.08);
 }
 
 html[data-theme="dark"] {
-  --bg: #121816;
-  --bg-elevated: #1b2421;
-  --bg-muted: #24302c;
-  --ink: #e8efe9;
-  --ink-muted: #a8b5ad;
-  --line: #31403b;
-  --accent: #3dbeb8;
-  --accent-ink: #08201e;
-  --gold: #e0b15a;
-  --danger: #f0a0a0;
-  --ok: #8fd4a4;
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --bg: #0b1218;
+  --bg-elevated: #121b24;
+  --bg-muted: #1a2732;
+  --ink: #e7eef3;
+  --ink-muted: #9aadb9;
+  --line: #2a3c4a;
+  --accent: #3db4cc;
+  --accent-ink: #062028;
+  --accent-soft: #16343d;
+  --sidebar: #0a1117;
+  --sidebar-ink: #e7eef3;
+  --sidebar-muted: #8ea3b1;
+  --sidebar-line: #1d2c38;
+  --sidebar-active: #16303c;
+  --danger: #f0a39c;
+  --ok: #8fd4a8;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-plex-sans);
+  --font-serif: var(--font-source-serif);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -44,7 +55,13 @@ body {
 }
 
 body {
-  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  font-family: var(--font-plex-sans), "Segoe UI", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1,
+.brand-mark {
+  font-family: var(--font-source-serif), Georgia, serif;
 }
 
 a {
@@ -59,4 +76,45 @@ input {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.nav-item,
+.sidebar-link {
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-item:hover {
+  filter: brightness(0.98);
+}
+
+.sidebar-link:hover {
+  background: var(--sidebar-active);
+  color: var(--sidebar-ink);
+}
+
+.surface-card {
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.surface-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  transform: translateY(-1px);
+}
+
+.sidebar-panel {
+  transition: width 220ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .nav-item,
+  .sidebar-link,
+  .surface-card,
+  .sidebar-panel {
+    transition: none;
+  }
+
+  .surface-card:hover {
+    transform: none;
+  }
 }
