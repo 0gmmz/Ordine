@@ -50,14 +50,9 @@ npm start
 
 ## Cuentas de prueba
 
-Todas son cuentas de prototipo. El nombre visible empieza por `PRUEBA`.
+El prototipo incluye cuentas de prueba para los cuatro roles. El nombre visible empieza por `PRUEBA`. No son cuentas de producción.
 
-| Usuario | Contraseña | Rol |
-| --- | --- | --- |
-| `prueba.admin` | `Prueba-Admin-Ordine` | Administrador |
-| `prueba.tecnico` | `Prueba-Tecnico-Ordine` | Técnico TI |
-| `prueba.consulta` | `Prueba-Consulta-Ordine` | Consulta |
-| `prueba.auditoria` | `Prueba-Auditoria-Ordine` | Auditoría |
+El acceso lo comparte el coordinador por separado. Este repositorio no incluye contraseñas.
 
 ## Roles
 

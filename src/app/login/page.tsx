@@ -38,7 +38,7 @@ export default async function LoginPage() {
           Inicio de sesión de la aplicación. Use una cuenta de prueba del prototipo.
         </p>
         <div className="mt-4 rounded-2xl px-3 py-2 text-sm" style={{ background: "var(--bg-muted)" }}>
-          Los usuarios de prueba están listados en el README. No son cuentas de producción.
+          Hay cuentas de prueba del prototipo. El acceso lo comparte el coordinador por separado. No son cuentas de producción.
         </div>
         <div className="mt-6">
           <Suspense fallback={<p className="text-sm">Cargando formulario…</p>}>

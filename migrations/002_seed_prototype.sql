@@ -56,7 +56,7 @@ insert into categories (code, name, description, is_prototype) values
   ('equipo_teatro', 'Equipo de teatro', 'Equipos técnicos de teatro de prueba.', true),
   ('otra', 'Otra', 'Otras categorías de prueba.', true);
 
--- Cuentas de prueba. Contraseñas en el README; aquí solo el hash scrypt.
+-- Cuentas de prueba del prototipo. Solo se guarda el hash scrypt, no la contraseña.
 insert into users (
   username, email, display_name, password_hash, role_id, department_id, is_prototype
 )
