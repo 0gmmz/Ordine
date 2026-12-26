@@ -37,7 +37,7 @@ export default async function DashboardPage() {
       <PageHeading
         title="Dashboard"
         icon={LayoutDashboard}
-        description="Resumen leído de la base de datos. Las gráficas interactivas llegan en la fase 5. Los conteos de activos pueden estar en cero hasta la fase de inventario."
+        description="Resumen leído de la base de datos. Las gráficas interactivas llegan en la fase 5. Los conteos de activos salen del inventario."
       />
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Activos" value={counts.assets} hint="Sin contar dados de baja" icon={Boxes} />
