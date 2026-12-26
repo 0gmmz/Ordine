@@ -1,3 +1,4 @@
+import { Wrench } from "lucide-react";
 import { EmptyTable } from "@/components/empty-table";
 import { PageHeading } from "@/components/page-heading";
 import { requirePermission } from "@/lib/auth";
@@ -23,6 +24,7 @@ export default async function MantenimientoPage() {
     <>
       <PageHeading
         title="Mantenimiento"
+        icon={Wrench}
         description="Órdenes preventivas y correctivas. El registro de servicios y evidencias llega en la fase 4."
       />
       <EmptyTable

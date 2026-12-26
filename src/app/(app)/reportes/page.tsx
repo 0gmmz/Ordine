@@ -1,3 +1,4 @@
+import { ArrowLeftRight, BadgeCheck, Boxes, FileBarChart, Wrench } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { StatCard } from "@/components/stat-card";
 import { requirePermission } from "@/lib/auth";
@@ -23,13 +24,14 @@ export default async function ReportesPage() {
     <>
       <PageHeading
         title="Reportes"
+        icon={FileBarChart}
         description="Estructura de reportes. Los filtros y la exportación a Excel, PDF y CSV llegan en la fase 6."
       />
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Activos en base" value={summary.assets} />
-        <StatCard label="Asignaciones activas" value={summary.assignments} />
-        <StatCard label="Órdenes de mantenimiento" value={summary.maintenance} />
-        <StatCard label="Licencias y certificados" value={summary.licenses} />
+        <StatCard label="Activos en base" value={summary.assets} icon={Boxes} />
+        <StatCard label="Asignaciones activas" value={summary.assignments} icon={ArrowLeftRight} />
+        <StatCard label="Órdenes de mantenimiento" value={summary.maintenance} icon={Wrench} />
+        <StatCard label="Licencias y certificados" value={summary.licenses} icon={BadgeCheck} />
       </section>
       <ul className="mt-6 grid gap-3 md:grid-cols-2">
         {[

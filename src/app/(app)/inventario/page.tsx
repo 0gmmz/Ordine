@@ -1,3 +1,4 @@
+import { Boxes } from "lucide-react";
 import { EmptyTable } from "@/components/empty-table";
 import { PageHeading } from "@/components/page-heading";
 import { requirePermission } from "@/lib/auth";
@@ -23,6 +24,7 @@ export default async function InventarioPage() {
     <>
       <PageHeading
         title="Inventario"
+        icon={Boxes}
         description="Consulta de activos. El alta, la edición y la baja llegan en la fase 2. Esta vista solo lee la base de datos."
       />
       <EmptyTable
