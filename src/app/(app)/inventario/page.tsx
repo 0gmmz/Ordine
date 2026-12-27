@@ -8,6 +8,7 @@ import { writeAudit } from "@/lib/audit";
 import { hasPermission } from "@/lib/permissions";
 import { ASSET_STATUSES, STATUS_LABELS, listAreaOptions, searchAssets } from "@/lib/inventory";
 import { listCategories } from "@/lib/queries";
+import { parsePage } from "@/lib/page";
 import { readRequestMeta } from "@/lib/request-meta";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -43,7 +44,7 @@ export default async function InventarioPage({ searchParams }: { searchParams: S
     status: first(params.estado),
     categoryId: first(params.categoria),
     areaId: first(params.ubicacion),
-    page: Number(first(params.pagina) || "1") || 1,
+    page: parsePage(first(params.pagina) || "1"),
   };
   const canWrite = hasPermission(user.role, "inventario.escribir");
   const [result, categories, areas] = await Promise.all([

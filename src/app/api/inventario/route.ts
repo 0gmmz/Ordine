@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireApiPermission } from "@/lib/api-auth";
 import { writeAudit } from "@/lib/audit";
 import { createAsset, InventoryError, parseAssetInput, searchAssets } from "@/lib/inventory";
+import { parsePage } from "@/lib/page";
 import { assertSameOriginMutation } from "@/lib/request-meta";
 
 export const runtime = "nodejs";
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
     status: url.searchParams.get("estado") ?? "",
     categoryId: url.searchParams.get("categoria") ?? "",
     areaId: url.searchParams.get("ubicacion") ?? "",
-    page: Number(url.searchParams.get("pagina") ?? "1") || 1,
+    page: parsePage(url.searchParams.get("pagina") ?? "1"),
   });
   return NextResponse.json(result);
 }
