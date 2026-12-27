@@ -1,6 +1,7 @@
 import "server-only";
 
 import { sql, sqlOne, withTransaction, type SqlQuery } from "@/lib/db";
+import { parsePage } from "@/lib/page";
 
 export const ASSET_STATUSES = [
   "operativo",
@@ -348,7 +349,7 @@ export async function searchAssets(filters: AssetListFilters): Promise<{
   );
   const total = countRow ? Number(countRow.total) : 0;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const page = Math.min(Math.max(1, filters.page), pageCount);
+  const page = Math.min(parsePage(filters.page), pageCount);
   const offset = (page - 1) * PAGE_SIZE;
 
   const rows = await sql<{

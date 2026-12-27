@@ -3,6 +3,7 @@ import { readSessionUser } from "@/lib/auth";
 import { writeAudit } from "@/lib/audit";
 import { hasPermission } from "@/lib/permissions";
 import { listAudit } from "@/lib/queries";
+import { parsePage } from "@/lib/page";
 import { metaFromRequest } from "@/lib/request-meta";
 
 export const runtime = "nodejs";
@@ -34,5 +35,7 @@ export async function GET(request: Request) {
     ipAddress: meta.ipAddress,
     userAgent: meta.userAgent,
   });
-  return NextResponse.json({ rows: await listAudit() });
+  const url = new URL(request.url);
+  const result = await listAudit(parsePage(url.searchParams.get("pagina") ?? "1"));
+  return NextResponse.json(result);
 }
