@@ -1,6 +1,7 @@
 import "server-only";
 
 import { sql, sqlOne } from "@/lib/db";
+import { parsePage } from "@/lib/page";
 
 export type CountRow = { total: string | number };
 
@@ -164,25 +165,41 @@ export async function listLicenses() {
   );
 }
 
-export async function listAudit(limit = 50) {
-  return sql<{
-    id: string | number;
-    action: string;
-    outcome: string;
-    entity_type: string | null;
-    actor_name: string | null;
-    created_at: string | Date;
-    details: unknown;
-  }>(
+export const AUDIT_PAGE_SIZE = 20;
+
+export type AuditListRow = {
+  id: string | number;
+  action: string;
+  outcome: string;
+  entity_type: string | null;
+  entity_id: string | null;
+  actor_name: string | null;
+  created_at: string | Date;
+  details: unknown;
+};
+
+export async function listAudit(pageValue: unknown = 1): Promise<{
+  rows: AuditListRow[];
+  total: number;
+  page: number;
+  pageCount: number;
+}> {
+  const countRow = await sqlOne<CountRow>(`select count(*)::int as total from audit_log`);
+  const total = toCount(countRow);
+  const pageCount = Math.max(1, Math.ceil(total / AUDIT_PAGE_SIZE));
+  const page = Math.min(parsePage(pageValue), pageCount);
+  const offset = (page - 1) * AUDIT_PAGE_SIZE;
+  const rows = await sql<AuditListRow>(
     `select
-       l.id, l.action, l.outcome, l.entity_type, l.created_at, l.details,
+       l.id, l.action, l.outcome, l.entity_type, l.entity_id, l.created_at, l.details,
        u.display_name as actor_name
      from audit_log l
      left join users u on u.id = l.actor_user_id
-     order by l.created_at desc
-     limit $1`,
-    [limit],
+     order by l.created_at desc, l.id desc
+     limit $1 offset $2`,
+    [AUDIT_PAGE_SIZE, offset],
   );
+  return { rows, total, page, pageCount };
 }
 
 export async function reportSummary() {
